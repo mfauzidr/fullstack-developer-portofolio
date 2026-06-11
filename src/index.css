@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer base {
+  
+}
+
+@layer components {
+  
+}
+
+@layer utilities {
+  .animate-fade-up {
+    opacity: 0;
+    will-change: opacity, transform;
+    animation: fadeUp 1.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  .animate-aurora {
+    animation: auroraShift 12s ease-in-out infinite;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes auroraShift {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translate(24px, -16px) scale(1.05);
+      opacity: 0.8;
+    }
+  }
+}
